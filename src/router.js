@@ -2,7 +2,10 @@ import express from 'express';
 
 import {
     getBooksHandler,
-    getBookByIdHandler
+    getBookByIdHandler,
+    createBookHandler,
+    updateBookHandler,
+    deleteBookHandler
 } from './controllers/books.js';
 
 import {
@@ -18,6 +21,9 @@ const router = express.Router();
 // Books routes
 router.get('/books', getBooksHandler);
 router.get('/books/:id', getBookByIdHandler);
+router.post('/books', createBookHandler);
+router.put('/books/:id', updateBookHandler);
+router.delete('/books/:id', deleteBookHandler);
 
 // Authors routes
 router.get('/authors', getAuthorsHandler);
